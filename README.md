@@ -1,3 +1,52 @@
+# Linear Regulated Power Supply
+
+**Fuente de alimentación lineal regulada discreta · Proyecto de referencia TATTO-01**
+
+Transformador, rectificador, referencia Zener, amplificador de error a nivel BJT, compensación y regulación serie con protección de corriente. El proyecto documenta en un único esquemático la conversión de energía y los niveles de abstracción, junto con el análisis de respuesta y los modelos computacionales.
+
+**Estado:** dossier original compilado y publicado (12 páginas). Se recupera el proyecto público de referencia como repositorio independiente, sin modificar su contenido técnico.
+
+[Documento principal (PDF)](main.pdf) · [Fuente LaTeX](main.tex) · [Objetivo](GOAL.md) · [Plan](PLAN.md) · [Engineering Visual Atlas](https://github.com/alonsoalvaradohr/engineering-visual-atlas)
+
+## Arquitectura original
+
+[![Esquemático maestro original de fuente lineal con transformador, rectificador, regulación BJT, realimentación e instrumentación virtual](docs/visual/master-integrated-system.png)](figures/tikz/master_integrated_system.pdf)
+
+*Esquemático maestro unificado del dossier publicado: arquitectura discreta end-to-end, transformador, puente rectificador, referencia, amplificador de error, etapa VAS y regulación con protección. La vista anterior se rasterizó directamente del PDF vectorial original, sin rediseño.*
+
+[PDF vectorial original](figures/tikz/master_integrated_system.pdf) · [Fuente CircuiTikZ](figures/tikz/master_integrated_system.tex) · [Capítulo del sistema integrado](chapters/06_integrated_system_body.tex)
+
+## Validación computacional documentada
+
+[![Respuesta transitoria multidominio original: tensiones secundaria y raw DC, salida regulada, nodos internos, corriente y respuesta en frecuencia](simulations/matlab/integrated_system_response.png)](main.pdf)
+
+Gráfica original incorporada en el dossier: respuesta ante escalón de carga, supresión del rizado, regulación, corriente y respuesta en frecuencia. Se presenta la evidencia publicada, no se declara que se hayan ejecutado nuevas simulaciones.
+
+[Modelo MATLAB/Simscape](simulations/matlab/simscape_integrated_system.m) · [Modelo SPICE](simulations/spice/master_integrated_system.cir) · [Fuentes primarias](KnowledgeBase/CATALOG_PRIMARY_SOURCES.md)
+
+## Reproducción y estructura
+
+- **Dossier:** compilar `main.tex` con LuaLaTeX y conservar las fuentes y gráficas que referencian sus capítulos.
+- **Esquemático vectorial:** la fuente `figures/tikz/master_integrated_system.tex` conserva la arquitectura, instrumentación y capas originales.
+- **Gemelos digitales:** los scripts en `simulations/matlab/` y `simulations/spice/` corresponden a las fuentes publicadas. Su validación requiere el entorno de simulación correspondiente.
+- **Revisión:** [GOAL.md](GOAL.md), [PLAN.md](PLAN.md), `KnowledgeBase/` y el dossier proporcionan el alcance y las referencias técnicas.
+
+```bash
+lualatex -interaction=nonstopmode -halt-on-error main.tex
+lualatex -interaction=nonstopmode -halt-on-error main.tex
+```
+
+## Procedencia y licencia
+
+Este repositorio conserva el proyecto original `01_circuito_transformador_regulador_lineal` del antiguo repositorio Tatto. El snapshot fuente fue importado sin cambios de los 66 archivos públicos del árbol Git `a8983fb0dc0d1bd8ac9749d474af023ea7eb3289`, idéntico en la [referencia histórica](https://github.com/alonsoalvaradohr/engineering-visual-atlas/tree/907b11934467fe3517b8ce6f616f7981c01cedff/01_circuito_transformador_regulador_lineal) y en el [Atlas publicado](https://github.com/alonsoalvaradohr/engineering-visual-atlas/tree/0b2cc59e426589d8d3edd73bff1c5da2156c44f9/01_circuito_transformador_regulador_lineal). El historial original permanece allí.
+
+- PDF del dossier: Git blob `648a8dbc125c280681e5aded65465d65fc31df01`.
+- PDF vectorial del esquema: Git blob `1b40a7cc4e03bbbb8aa70c5aa7b09dbe8b1179a7`; SHA-256 `1809298c7b75d6785ab8ef7b35b2d6e1ad3716e7bf9efc6270fd2f8abb32c2a2`. Vista rasterizada a 165 dpi.
+- Se conserva la [licencia CERN-OHL-S-2.0 original](LICENSE) del proyecto y su [citación](CITATION.cff); no se alteran derechos de materiales de terceros.
+
+<details>
+<summary>Documento maestro de instrucciones y roadmap histórico (texto original)</summary>
+
 ***
 
 # 📘 PROYECTO TATTO: Arquitectura Unificada de Fuente Lineal (LaTeX / CircuiTikZ)
@@ -50,3 +99,5 @@ La IA a cargo debe leer esto y ajustar su código preventivamente:
 
 ## 🚀 5. INSTRUCCIÓN DE EJECUCIÓN PARA LA IA
 > "He leído y comprendido el **Proyecto Tatto**. Asumo mi rol como Arquitecto de Silicio. No generaré explicaciones teóricas innecesarias. Me tomaré el tiempo de computación que sea necesario (ciclos de razonamiento profundo) para visualizar la cuadrícula geométrica en mi espacio latente. Mi única salida será un bloque de código LaTeX impecable, estructurado por hitos, comentado y garantizado para compilar sin errores, cumpliendo estrictamente con la abstracción multinivel y las leyes de diseño ortogonal de la IEEE. Procede."
+
+</details>
