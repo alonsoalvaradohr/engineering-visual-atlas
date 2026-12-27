@@ -6,8 +6,7 @@
 
 De las ecuaciones a los diagramas y de los diagramas a los modelos.
 
-[![Proyectos](https://img.shields.io/badge/Proyectos-10-005596?style=for-the-badge)](#catálogo)
-[![Documentación](https://img.shields.io/badge/LaTeX--TikZ-dossiers-479A5F?style=for-the-badge&logo=latex)](#catálogo)
+![Proyectos: 10 independientes; Documentación: LaTeX · TikZ](docs/visual/project-badges.svg)
 
 </div>
 
